@@ -64,6 +64,13 @@ public class TestTimerLog {
 
     @Test
     void statsTest() throws Exception {
+        testLog.calculateStats();
+        assertEquals(0,testLog.getLog().size());
+        assertEquals(0,testLog.getTotalWork());
+        assertEquals(0,testLog.getTotalBreak());
+        assertEquals(0,testLog.getAvgWork());
+        assertEquals(0,testLog.getAvgBreak());
+
         t1.startWork();
         t2.startWork();
         Thread.sleep(2000);
