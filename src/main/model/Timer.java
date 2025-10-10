@@ -19,7 +19,7 @@ public class Timer {
     //Effects: Gets the current time to calculate time elasped
     public void startWork() {
         offset = System.currentTimeMillis();
-    };
+    }
 
     //Modifies: this
     //Effects: Stops clock ticking, and calls breakTimer
@@ -32,7 +32,7 @@ public class Timer {
     //Modifies: this
     //Effects: sets timer into countdown mode and starts a planned countdown timer
     private void startBreak() {
-        breakLength = workLength/3; //calculated break length
+        breakLength = workLength / 3; //calculated break length
         offset = System.currentTimeMillis();
     }
 

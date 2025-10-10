@@ -11,7 +11,7 @@ public class TimerLog {
 
     //Modifies: this
     //Effects: Creates an empty list called log where we will add completed timers
-    public TimerLog(){
+    public TimerLog() { 
         log = new ArrayList<Timer>();
     }
 

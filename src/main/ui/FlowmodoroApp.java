@@ -6,7 +6,7 @@ import model.TimerLog;
 import java.util.Scanner;
 
 // Flowmodoro application
-// This app is based off of: https://github.students.cs.ubc.ca/CPSC210/TellerApp/blob/2b6b6322e18f6e4a8bcee312b606f121e9d974c3/src/main/ca/ubc/cpsc210/bank/ui/TellerApp.java
+// This app is based off of: https://github.students.cs.ubc.ca/CPSC210/TellerApp for its scanner and menu implimentation
 // Credits to the respective authors
 
 public class FlowmodoroApp {
@@ -82,12 +82,13 @@ public class FlowmodoroApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: starts the workTimer and lets user stop the timer or discard it and exit to main menu
+    // EFFECTS: starts the workTimer and lets user stop the timer or discard it and
+    // exit to main menu
     private void startWorkTimer() {
         timer.startWork();
         System.out.println("\tTimer has been started");
 
-        String selection = "";  // force entry into loop
+        String selection = ""; // force entry into loop
 
         while (!(selection.equals("s") || selection.equals("m"))) {
             System.out.println("Press \"s\" to stop work timer (starts rest automatically)");
@@ -98,29 +99,30 @@ public class FlowmodoroApp {
 
         if (selection.equals("s")) {
             stopWorkTimer();
-        } else {
         }
     }
-    
+
     // REQUIRES: timer.startWork() must have been called
     // MODIFIES: this
-    // EFFECTS: stops the workTimer, starts break timer, notifies user when break is over
-    // lets user confirm when they are off break or discard the timer and exit to main menu
+    // EFFECTS: stops the workTimer, starts break timer, notifies user when break is
+    // over lets user confirm when they are off break or discard the timer and exit to
+    // the main menu
     private void stopWorkTimer() {
         timer.stopWork();
         System.out.println("\tTimer has been stopped");
         System.out.println("\tYou have worked for " + timer.getWorkLength() + " seconds");
-        System.out.println("\tYour calculated break time is " + timer.getBreakLength() + " seconds, I'll notify you when its time to get back to work. Enjoy your break :)");
+        System.out.println("\tYour calculated break time is " + timer.getBreakLength()
+                + " seconds, I'll notify you when its time to get back to work. Enjoy your break :)");
 
         try {
-            Thread.sleep(timer.getBreakLength()*1000);
+            Thread.sleep(timer.getBreakLength() * 1000);
             System.out.println("=== BREAK TIME OVER ===");
         } catch (Exception e) {
             System.out.println("Something went wrong with the break time, sorry I couldn't notify you :()");
         }
 
         System.out.println("\t Please choose an option:");
-        String selection = "";  // force entry into loop
+        String selection = ""; // force entry into loop
 
         while (!(selection.equals("s") || selection.equals("m"))) {
             System.out.println("Press \"s\" to stop Break Timer");
@@ -136,14 +138,15 @@ public class FlowmodoroApp {
 
     // REQUIRES: timer.stopWork() must have been called
     // MODIFIES: this
-    // EFFECTS: stops the break Timer and lets user add it to a history log of timers if they wish or exit to main menu
+    // EFFECTS: stops the break Timer and lets user add it to a history log of
+    // timers if they wish or exit to main menu
     private void stopBreakTimer() {
         timer.stopBreak();
         System.out.println("\tCongratuations you have completed a Flowmodoro Cycle");
         System.out.println("\tYou were on break for " + timer.getBreakLength() + " seconds");
         System.out.println("\tWould you like to add this timer to the history log?");
 
-        String selection = "";  // force entry into loop
+        String selection = ""; // force entry into loop
 
         while (!(selection.equals("y") || selection.equals("n"))) {
             System.out.println("Press \"y\" for yes");
@@ -158,9 +161,9 @@ public class FlowmodoroApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: displays a list of all the timers with their work duration and break duration with their indexes in the ArrayList, useful for deletion
+    // EFFECTS: displays a list of all the timers
     private void viewTimerHistory() {
-        
+
         if (log.getLog().isEmpty()) {
             System.out.println("\nNo timers in history.");
         } else {
@@ -177,11 +180,11 @@ public class FlowmodoroApp {
     private void removeTimerFromHistory() {
 
         viewTimerHistory();
-        
+
         if (log.getLog().isEmpty()) {
             return;
         }
-        
+
         System.out.println("\tEnter the number of the timer you would like to remove");
 
         int selection = 0;
@@ -192,9 +195,8 @@ public class FlowmodoroApp {
             return;
         }
 
-
         try {
-        log.remove(log.getLog().remove(selection - 1));
+            log.remove(log.getLog().remove(selection - 1));
         } catch (Exception e) {
             System.out.println("Invalid input, try again:");
         }
@@ -202,12 +204,10 @@ public class FlowmodoroApp {
         System.out.println("\tRemoved timer");
     }
 
-
-
     // MODIFIES: this
     // EFFECTS: Returns useful stats from the TimerLog class
     private void viewStatistics() {
-         if (log.getLog().isEmpty()) {
+        if (log.getLog().isEmpty()) {
             System.out.println("No timers in history to calculate statistics.");
             return;
         }
@@ -216,7 +216,7 @@ public class FlowmodoroApp {
         System.out.println("\n=== STATISTICS ===");
         System.out.println("Total completed sessions: " + log.getLog().size());
         System.out.println("Total work time: " + log.getTotalWork() + " seconds");
-        System.out.println("Total break time: " + log.getTotalBreak()+ " seconds");
+        System.out.println("Total break time: " + log.getTotalBreak() + " seconds");
         System.out.printf("Average work time: %.2f seconds%n", log.getAvgWork());
         System.out.printf("Average break time: %.2f seconds%n", log.getAvgBreak());
     }
