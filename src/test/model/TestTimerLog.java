@@ -55,6 +55,29 @@ public class TestTimerLog {
         testLog.remove(t2);
         capturedLog = testLog.getLog();
         assertEquals(0,capturedLog.size());
+    }
+
+    @Test
+    void statsTest() throws Exception {
+        t1.startWork();
+        t2.startWork();
+        Thread.sleep(2000);
+        t1.stopWork();
+        Thread.sleep(1000);
+        t2.stopWork();
+        t1.stopBreak();
+        Thread.sleep(1000);
+        t2.stopBreak();
+
+        testLog.add(t1);
+        testLog.add(t2);
+        
+        testLog.calculateStats();
+        assertEquals(2,testLog.getLog().size());
+        assertEquals(5,testLog.getTotalWork());
+        assertEquals(2,testLog.getTotalBreak());
+        assertEquals(2.5,testLog.getAvgWork());
+        assertEquals(1,testLog.getAvgBreak());
 
     }
 

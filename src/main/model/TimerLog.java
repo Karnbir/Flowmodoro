@@ -4,6 +4,10 @@ import java.util.ArrayList;
 
 public class TimerLog {
     ArrayList<Timer> log;
+    private double avgWork;
+    private long totalWork;
+    private double avgBreak;
+    private long totalBreak;
 
     //Modifies: this
     //Effects: Creates an empty list called log where we will add completed timers
@@ -18,15 +22,47 @@ public class TimerLog {
         log.add(t);
     }
 
-    public ArrayList<Timer> getLog() {
-        return log;
-    }
-
-
     //Modifies: this
     //Effects: removes a timer object from the log list
     public void remove(Timer t) {
         log.remove(t);
     }
 
+    // Requies: log.size() > 0
+    // Modifies: this
+    // Effects: calculates statistics based off the timer log and saves them as fields
+    public void calculateStats() {
+        totalWork = 0;
+        totalBreak = 0;
+        for (Timer t : log) {
+            totalWork += t.getWorkLength();
+            totalBreak += t.getBreakLength();
+        }
+
+        int count = log.size();
+        avgWork = totalWork / (double) count;
+        avgBreak = totalBreak / (double) count;
+    }
+
+    public long getTotalWork() {
+        return totalWork;
+    }
+
+    public long getTotalBreak() {
+        return totalBreak;
+    }
+
+    public double getAvgWork() {
+        return avgWork;
+    }
+
+    public double getAvgBreak() {
+        return avgBreak;
+    }
+
+    public ArrayList<Timer> getLog() {
+        return log;
+    }
 }
+
+
