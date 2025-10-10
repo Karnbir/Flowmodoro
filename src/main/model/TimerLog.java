@@ -13,6 +13,10 @@ public class TimerLog {
     //Effects: Creates an empty list called log where we will add completed timers
     public TimerLog() { 
         log = new ArrayList<Timer>();
+        totalWork = 0;
+        totalBreak = 0;
+        avgWork = 0;
+        avgBreak = 0;
     }
 
     //Requires: t.getCompleted() to be true
@@ -28,10 +32,12 @@ public class TimerLog {
         log.remove(t);
     }
 
-    // Requies: log.size() > 0
     // Modifies: this
     // Effects: calculates statistics based off the timer log and saves them as fields
     public void calculateStats() {
+        if (log.isEmpty()) {
+            return;
+        }
         totalWork = 0;
         totalBreak = 0;
         for (Timer t : log) {

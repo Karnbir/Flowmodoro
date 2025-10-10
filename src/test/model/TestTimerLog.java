@@ -25,6 +25,11 @@ public class TestTimerLog {
     void constructorTest() {
         List<Timer> capturedLog = testLog.getLog();
         assertEquals(0,capturedLog.size());
+        assertEquals(0,testLog.getTotalWork());
+        assertEquals(0,testLog.getTotalBreak());
+        assertEquals(0,testLog.getAvgWork());
+        assertEquals(0,testLog.getAvgBreak());
+
     }
 
     @Test
