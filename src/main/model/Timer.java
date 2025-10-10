@@ -1,55 +1,64 @@
 package model;
 
-public class Timer implements Runnable{
-    int seconds;
-    private volatile boolean completed;
-    int workLength;
-    double breakLength;
+public class Timer {
+    private long offset;
+    private long duration;
+    private long workLength;
+    private long breakLength;
+    boolean completed;
 
-    //Effects: sets seconds, workLength, and breakLength to 0, and completed to false,
+    //Effects: sets seconds, workLength, and breakLength to 0, and 
+    //completed, running, and countdown to false,
     public Timer() {
-        //stub
+        completed = false;
+        workLength = 0;
+        breakLength = 0;
     }
 
     //Modifies: this
-    //Effects: Starts clock ticking
+    //Effects: Gets the current time to calculate time elasped
     public void startWork() {
-        //stub
+        offset = System.currentTimeMillis();
     };
 
     //Modifies: this
-    //Effects: Stops clock ticking, and starts a breakTimer
+    //Effects: Stops clock ticking, and calls breakTimer
     public void stopWork() {
-        //stub
+        duration = (System.currentTimeMillis() - offset) / 1000; //get seconds elasaped
+        workLength = duration;
+        startBreak();
+    }
+
+    //Modifies: this
+    //Effects: sets timer into countdown mode and starts a planned countdown timer
+    private void startBreak() {
+        breakLength = workLength/3; //calculated break length
+        offset = System.currentTimeMillis();
     }
 
     //Modifies: this
     //Effects: Stops the breakTimer, and completes the timer
     public void stopBreak() {
-        //stub
+        breakLength = (System.currentTimeMillis() - offset) / 1000; //get actual break time in seconds
+        completed = true;
     }
 
     public boolean getCompleted() {
-        return false; //stub
+        return completed;
     }
 
-    public int getSeconds() {
-        return 0; //stub
+    public long getDuration() {
+        return duration;
     }
 
 
-    public int getWorkLength() {
-        return 0; //stub
+    public long getWorkLength() {
+        return workLength; 
     }
 
-    public int getBreakLength() {
-        return 0; //stub
+    public long getBreakLength() {
+        return breakLength;
     }
 
-    @Override
-    public void run() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'run'");
-    }
 }
 
