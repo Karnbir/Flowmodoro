@@ -49,4 +49,21 @@ public class TestTimer {
         assertEquals(testTimer.getWorkLength()/3,testTimer.getBreakLength());
         assertTrue(testTimer.getCompleted());
     }
+
+    @Test
+    void convertTests() {
+        assertEquals("Error: Invalid time", testTimer.convert(-5));
+        assertEquals("0 second ", testTimer.convert(0));
+        assertEquals("5 seconds ", testTimer.convert(5));
+        assertEquals("1 second ", testTimer.convert(1));
+        assertEquals("2 minutes ", testTimer.convert(120));
+        assertEquals("1 minute 5 seconds ", testTimer.convert(65));
+        assertEquals("1 hour ", testTimer.convert(3600));
+        assertEquals("1 hour 30 minutes ", testTimer.convert(5400));
+        assertEquals("1 hour 1 minute 5 seconds ", testTimer.convert(3665));
+        assertEquals("2 hours ", testTimer.convert(7200));
+        assertEquals("2 minutes ", testTimer.convert(120));
+        assertEquals("2 seconds ", testTimer.convert(2));
+        assertEquals("2 hours 3 minutes 4 seconds ", testTimer.convert(7384));
+    }
 }

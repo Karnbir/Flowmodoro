@@ -105,14 +105,16 @@ public class FlowmodoroApp {
     // REQUIRES: timer.startWork() must have been called
     // MODIFIES: this
     // EFFECTS: stops the workTimer, starts break timer, notifies user when break is
-    // over lets user confirm when they are off break or discard the timer and exit to
+    // over lets user confirm when they are off break or discard the timer and exit
+    // to
     // the main menu
     private void stopWorkTimer() {
-        timer.stopWork();
+        String time = timer.stopWork();
         System.out.println("\tTimer has been stopped");
-        System.out.println("\tYou have worked for " + timer.getWorkLength() + " seconds");
-        System.out.println("\tYour calculated break time is " + timer.getBreakLength()
-                + " seconds, I'll notify you when its time to get back to work. Enjoy your break :)");
+        System.out.println("\tYou have worked for " + time);
+
+        System.out.println("\tYour calculated break time is " + timer.convert(timer.getBreakLength())
+                + ", I'll notify you when its time to get back to work. Enjoy your break :)");
 
         try {
             Thread.sleep(timer.getBreakLength() * 1000);
@@ -141,9 +143,9 @@ public class FlowmodoroApp {
     // EFFECTS: stops the break Timer and lets user add it to a history log of
     // timers if they wish or exit to main menu
     private void stopBreakTimer() {
-        timer.stopBreak();
+        String time = timer.stopBreak();
         System.out.println("\tCongratuations you have completed a Flowmodoro Cycle");
-        System.out.println("\tYou were on break for " + timer.getBreakLength() + " seconds");
+        System.out.println("\tYou were on break for " + time);
         System.out.println("\tWould you like to add this timer to the history log?");
 
         String selection = ""; // force entry into loop
@@ -170,7 +172,8 @@ public class FlowmodoroApp {
             System.out.println("\n=== TIMER HISTORY ===");
             int index = 1;
             for (Timer t : log.getLog()) {
-                System.out.println(index++ + ". Work: " + t.getWorkLength() + "s | Break: " + t.getBreakLength() + "s");
+                System.out.println(index++ + ". Work: " + t.convert(t.getWorkLength()) + " | Break: "
+                        + t.convert(t.getBreakLength()));
             }
         }
     }
@@ -191,14 +194,15 @@ public class FlowmodoroApp {
         try {
             selection = input.nextInt();
         } catch (Exception e) {
-            System.out.println("Invalid input");
+            System.out.println("Please only enter a number");
             return;
         }
 
         try {
             log.remove(log.getLog().remove(selection - 1));
         } catch (Exception e) {
-            System.out.println("Invalid input, try again:");
+            System.out.println("Invalid input");
+            return;
         }
 
         System.out.println("\tRemoved timer");
