@@ -50,7 +50,7 @@ public class TestTimerLog {
         testLog.remove(t1);
         capturedLog = testLog.getLog();
         assertEquals(1,capturedLog.size());
-        assertFalse(t2 == capturedLog.get(1));
+        assertTrue(t2 == capturedLog.get(0));
         
         testLog.remove(t2);
         capturedLog = testLog.getLog();
