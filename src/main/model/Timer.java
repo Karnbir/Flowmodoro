@@ -1,7 +1,6 @@
 package model;
 
 public class Timer {
-    //TODO: add hours minutes and seconds for cleaner output
     private long offset;
     private long duration;
     private long workLength;
