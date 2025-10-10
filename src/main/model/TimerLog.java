@@ -6,7 +6,7 @@ public class TimerLog {
     ArrayList<Timer> log;
 
     //Modifies: this
-    //Effects: Creates a list called log where we will add completed timers
+    //Effects: Creates an empty list called log where we will add completed timers
     public TimerLog(){
         //stub
     }
@@ -16,9 +16,9 @@ public class TimerLog {
     //Effects: adds timer to the list of timers
     public void add(Timer t) {}
 
-    //Effects: Prints all of the completed timers with statistics at the bottom
-    public void viewLog() {
+    public ArrayList<Timer> getLog() {
         //stub
+        return null;
     }
 
 
