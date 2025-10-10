@@ -1,10 +1,10 @@
 package model;
 
-public class Timer {
+public class Timer implements Runnable{
     int seconds;
-    boolean completed;
+    private volatile boolean completed;
     int workLength;
-    int breakLength;
+    double breakLength;
 
     //Effects: sets seconds, workLength, and breakLength to 0, and completed to false,
     public Timer() {
@@ -23,7 +23,6 @@ public class Timer {
         //stub
     }
 
-
     //Modifies: this
     //Effects: Stops the breakTimer, and completes the timer
     public void stopBreak() {
@@ -39,12 +38,18 @@ public class Timer {
     }
 
 
-    public int workLength() {
+    public int getWorkLength() {
         return 0; //stub
     }
 
-    public int breakLength() {
+    public int getBreakLength() {
         return 0; //stub
+    }
+
+    @Override
+    public void run() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'run'");
     }
 }
 
