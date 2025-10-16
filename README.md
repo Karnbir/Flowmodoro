@@ -15,3 +15,5 @@ There are many pomodoro based productivity timers out there but nothing exists t
 - As a user, I want to be able to view a list of previously completed timers as a history log
 - As a user, I want to be able to remove a timer from the history log
 - As a user, I want to be able to see statistics about my work and rest times based off the history log
+- As a user, when I select the quit option from the application menu, I want to be reminded to save my timer history log to file and have the option to do so or not.
+- As a user, when I start the application, I want to be given the option to load my timer history log from file.
