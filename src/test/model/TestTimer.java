@@ -8,7 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class TestTimer {
-    Timer testTimer;
+    private Timer testTimer;
     
     @BeforeEach
     void runBefore() {

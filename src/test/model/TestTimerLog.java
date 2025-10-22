@@ -9,9 +9,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class TestTimerLog {
-    TimerLog testLog;
-    Timer t1;
-    Timer t2;
+    private TimerLog testLog;
+    private Timer t1;
+    private Timer t2;
 
     @BeforeEach
     void runBefore() throws Exception {
