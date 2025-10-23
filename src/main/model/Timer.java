@@ -79,6 +79,12 @@ public class Timer implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
+        json.put("offset", offset);
+        json.put("duration", duration);
+        json.put("workLength", workLength);
+        json.put("breakLength", breakLength);
+        json.put("time", time);
+        json.put("completed", completed);
         return json;
     }
 

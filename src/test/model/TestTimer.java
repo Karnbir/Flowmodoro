@@ -67,6 +67,10 @@ public class TestTimer {
         assertEquals("2 hours 3 minutes 4 seconds ", testTimer.convert(7384));
     }
 
+    //TODO: Ask TA: Do we need to test this? since its just method calls to a class that
+    //we didn't write?
     @Test
-    void toJsonTest() {}
+    void toJsonTest() {
+
+    }
 }
