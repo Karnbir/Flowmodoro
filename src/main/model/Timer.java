@@ -1,12 +1,14 @@
 package model;
+import org.json.JSONObject;
+import persistence.Writable;
 
-public class Timer {
+public class Timer implements Writable {
     private long offset;
     private long duration;
     private long workLength;
     private long breakLength;
     private String time;
-    boolean completed;
+    private boolean completed;
 
     //Effects: sets seconds, workLength, and breakLength to 0, and 
     //completed, running, and countdown to false,
@@ -72,6 +74,14 @@ public class Timer {
         
         return time;
     }
+
+    //Effects: saves full state of timer as JSON object
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        return json;
+    }
+
 
     public boolean getCompleted() {
         return completed;

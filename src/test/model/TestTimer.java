@@ -66,4 +66,7 @@ public class TestTimer {
         assertEquals("2 seconds ", testTimer.convert(2));
         assertEquals("2 hours 3 minutes 4 seconds ", testTimer.convert(7384));
     }
+
+    @Test
+    void toJsonTest() {}
 }
