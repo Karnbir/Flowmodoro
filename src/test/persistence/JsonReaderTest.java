@@ -11,6 +11,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// Credit: This class is a modified version of JsonReaderTest from https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+
+
 @ExcludeFromJacocoGeneratedReport
 class JsonReaderTest extends JsonTest {
 

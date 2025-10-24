@@ -1,7 +1,6 @@
 package persistence;
 
 import model.Timer;
-import model.TimerLog;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
