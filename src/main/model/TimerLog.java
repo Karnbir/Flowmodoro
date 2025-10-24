@@ -79,6 +79,7 @@ public class TimerLog implements Writable {
         return log;
     }
     
+    //Effects: saves full state of TimerLog as JSON object
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

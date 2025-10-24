@@ -4,6 +4,7 @@ import java.io.FileNotFoundException;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+//Class to run FlowmodoroApp
 @ExcludeFromJacocoGeneratedReport
 public class Main {
     public static void main(String[] args) {
