@@ -2,6 +2,13 @@ package model;
 import org.json.JSONObject;
 import persistence.Writable;
 
+/**
+ * Represents a timer that tracks work and break durations.
+ * The timer records when work starts and stops, automatically calculates 
+ * a proportional break length, and allows both work and break times to be 
+ * converted into a human-readable format. It also supports saving its full 
+ * state as a JSON object for data persistence.
+ */
 public class Timer implements Writable {
     private long offset;
     private long duration;

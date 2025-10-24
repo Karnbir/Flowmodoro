@@ -1,8 +1,17 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
 import java.util.ArrayList;
 
-public class TimerLog {
+/**
+ * Maintains a list of timers.
+ * Calculates statistics based off the timers in the list.
+ * It also supports saving its full 
+ * state as a JSON object for data persistence.
+ */
+public class TimerLog implements Writable{
     ArrayList<Timer> log;
     private double avgWork;
     private long totalWork;
@@ -68,6 +77,28 @@ public class TimerLog {
 
     public ArrayList<Timer> getLog() {
         return log;
+    }
+    
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("totalWork", totalWork);
+        json.put("totalBreak", totalBreak);
+        json.put("avgWork", avgWork);
+        json.put("avgBreak", avgBreak);
+        json.put("Timers", timersToJson());
+        return json;
+    }
+
+    // EFFECTS: returns timers in this timerlog as a JSON array
+    private JSONArray timersToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Timer t : log) {
+            jsonArray.put(t.toJson());
+        }
+
+        return jsonArray;
     }
 }
 
