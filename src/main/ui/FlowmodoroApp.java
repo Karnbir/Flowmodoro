@@ -2,20 +2,29 @@ package ui;
 
 import model.Timer;
 import model.TimerLog;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 // Flowmodoro application
 // This app is based off of: https://github.students.cs.ubc.ca/CPSC210/TellerApp for its scanner and menu implimentation
 // Credits to the respective authors
-
+@ExcludeFromJacocoGeneratedReport
 public class FlowmodoroApp {
+    private static final String JSON_STORE = "./data/timerlog.json";
     private Timer timer;
     private TimerLog log;
     private Scanner input;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: runs the flowmodoro application
-    public FlowmodoroApp() {
+    public FlowmodoroApp() throws FileNotFoundException  {
         init();
         runApp();
     }
@@ -58,6 +67,12 @@ public class FlowmodoroApp {
             case "t":
                 viewStatistics();
                 break;
+            case "l":
+                loadTimerLog();
+                break;
+            case "e":
+                exportTimerLog();
+                break;
             default:
                 System.out.println("Selection not valid...");
         }
@@ -65,8 +80,10 @@ public class FlowmodoroApp {
 
     // MODIFIES: this
     // EFFECTS: initializes timerlog and scanner
-    private void init() {
+    private void init() throws FileNotFoundException {
         log = new TimerLog();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
     }
@@ -78,6 +95,8 @@ public class FlowmodoroApp {
         System.out.println("\tv -> View Timer History");
         System.out.println("\tr -> Remove a Timer from History");
         System.out.println("\tt -> View Statistics");
+        System.out.println("\tl -> Load Timers");
+        System.out.println("\te -> Export Timers");
         System.out.println("\tq -> Quit");
     }
 
@@ -223,5 +242,28 @@ public class FlowmodoroApp {
         System.out.println("Total break time: " + log.getTotalBreak() + " seconds");
         System.out.printf("Average work time: %.2f seconds%n", log.getAvgWork());
         System.out.printf("Average break time: %.2f seconds%n", log.getAvgBreak());
+    }
+
+    // EFFECTS: saves the log to file
+    private void exportTimerLog() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(log);
+            jsonWriter.close();
+            System.out.println("Timers saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads log from file
+    private void loadTimerLog() {
+        try {
+            log = jsonReader.read();
+            System.out.println("Timers loaded  from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
     }
 }
