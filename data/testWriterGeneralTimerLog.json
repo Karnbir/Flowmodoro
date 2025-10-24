@@ -1,0 +1,18 @@
+{
+    "totalBreak": 0,
+    "avgBreak": 0,
+    "totalWork": 0,
+    "avgWork": 0,
+    "Timers": [
+        {
+            "workLength": 120,
+            "breakLength": 40,
+            "completed": true
+        },
+        {
+            "workLength": 80,
+            "breakLength": 27,
+            "completed": true
+        }
+    ]
+}
