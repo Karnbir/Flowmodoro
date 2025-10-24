@@ -32,7 +32,6 @@ public class TestTimer {
         testTimer.startWork();
         Thread.sleep(1000);
         testTimer.stopWork();
-        assertEquals(1,testTimer.getDuration());
         assertEquals(1,testTimer.getWorkLength());
         assertEquals(testTimer.getWorkLength()/3,testTimer.getBreakLength());
     }
@@ -44,7 +43,6 @@ public class TestTimer {
         testTimer.stopWork();
         Thread.sleep(1000);
         testTimer.stopBreak();
-        assertEquals(3,testTimer.getDuration());
         assertEquals(3,testTimer.getWorkLength());
         assertEquals(testTimer.getWorkLength()/3,testTimer.getBreakLength());
         assertTrue(testTimer.getCompleted());
@@ -67,10 +65,4 @@ public class TestTimer {
         assertEquals("2 hours 3 minutes 4 seconds ", testTimer.convert(7384));
     }
 
-    //TODO: Ask TA: Do we need to test this? since its just method calls to a class that
-    //we didn't write?
-    @Test
-    void toJsonTest() {
-
-    }
 }

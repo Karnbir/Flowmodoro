@@ -45,14 +45,14 @@ class JsonReaderTest extends JsonTest {
         JsonReader reader = new JsonReader("./data/testReaderGeneralTimerLog.json");
         try {
             TimerLog tr = reader.read();
-            assertEquals(120, tr.getTotalWork());
-            assertEquals(40, tr.getTotalBreak());
-            assertEquals(60, tr.getAvgWork());
-            assertEquals(60, tr.getAvgBreak());
+            assertEquals(130, tr.getTotalWork());
+            assertEquals(80, tr.getTotalBreak());
+            assertEquals(65.00, tr.getAvgWork());
+            assertEquals(40.00, tr.getAvgBreak());
             List<Timer> timers = tr.getLog();
             assertEquals(2, timers.size());
-            checkTimer(60,60,20,true,"60 seconds",timers.get(0));
-            checkTimer(60,60,0,false,"",timers.get(1));
+            checkTimer(60,20,true,timers.get(0));
+            checkTimer(70,60,true,timers.get(1));
         } catch (IOException e) {
             fail("Couldn't read from file");
         }

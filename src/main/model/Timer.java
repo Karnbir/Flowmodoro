@@ -11,19 +11,24 @@ import persistence.Writable;
  */
 public class Timer implements Writable {
     private long offset;
-    private long duration;
     private long workLength;
     private long breakLength;
-    private String time;
     private boolean completed;
 
     //Effects: sets seconds, workLength, and breakLength to 0, and 
     //completed, running, and countdown to false,
     public Timer() {
-        completed = false;
         workLength = 0;
         breakLength = 0;
-        time = "";
+        completed = false;
+    }
+
+    //Modifies: this
+    //Effects: allows you to manually construct a timer, should only be used for persistence
+    public Timer(long workLength,long breakLength) {
+        this.workLength = workLength;
+        this.breakLength = breakLength;
+        completed = true;
     }
 
     //Modifies: this
@@ -35,8 +40,7 @@ public class Timer implements Writable {
     //Modifies: this
     //Effects: Stops clock ticking, and calls breakTimer
     public String stopWork() {
-        duration = (System.currentTimeMillis() - offset) / 1000; //get seconds elasaped
-        workLength = duration;
+        workLength = (System.currentTimeMillis() - offset) / 1000; //get seconds elasaped
         startBreak();
         return convert(workLength);
     }
@@ -62,7 +66,7 @@ public class Timer implements Writable {
         if (timeInSeconds < 0) {
             return "Error: Invalid time";
         }
-        time = "";
+        String time = "";
 
         long hours = timeInSeconds / 3600;
         long minutes = (timeInSeconds % 3600) / 60;
@@ -86,11 +90,8 @@ public class Timer implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("offset", offset);
-        json.put("duration", duration);
         json.put("workLength", workLength);
         json.put("breakLength", breakLength);
-        json.put("time", time);
         json.put("completed", completed);
         return json;
     }
@@ -98,10 +99,6 @@ public class Timer implements Writable {
 
     public boolean getCompleted() {
         return completed;
-    }
-
-    public long getDuration() {
-        return duration;
     }
 
     public long getWorkLength() {

@@ -1,24 +1,18 @@
 {
-    "totalWork": 120,
-    "totalBreak": 40,
-    "avgWork": 60.00,
-    "avgBreak": 10.00,
+    "totalWork": 130,
+    "totalBreak": 80,
+    "avgWork": 65.00,
+    "avgBreak": 40.00,
     "Timers": [
         {
-            "offset": 1,
-            "duration": 60,
             "workLength": 60,
             "breakLength": 20,
-            "time": "60 seconds",
             "completed": true
         },
         {
-            "offset": 1,
-            "duration": 60,
-            "workLength": 60,
-            "breakLength": 0,
-            "time": "",
-            "completed": false
+            "workLength": 70,
+            "breakLength": 60,
+            "completed": true
         }
     ]
 }

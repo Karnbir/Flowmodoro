@@ -9,8 +9,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
 public class JsonTest {
-    protected void checkTimer(long duration, long workLength, long breakLength, boolean completed, String time, Timer timer) {
-        assertEquals(duration, timer.getDuration());
+    protected void checkTimer(long workLength, long breakLength, boolean completed, Timer timer) {
         assertEquals(workLength, timer.getWorkLength());
         assertEquals(breakLength, timer.getBreakLength());
         assertEquals(completed, timer.getCompleted());
