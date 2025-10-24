@@ -18,7 +18,7 @@ class JsonReaderTest extends JsonTest {
     void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
-            TimerLog tr = reader.read();
+            TimerLog tl = reader.read();
             fail("IOException expected");
         } catch (IOException e) {
             // pass
@@ -29,12 +29,12 @@ class JsonReaderTest extends JsonTest {
     void testReaderEmptyWorkRoom() {
         JsonReader reader = new JsonReader("./data/testReaderEmptyTimerLog.json");
         try {
-            TimerLog tr = reader.read();
-            assertEquals(0, tr.getTotalWork());
-            assertEquals(0, tr.getTotalBreak());
-            assertEquals(0, tr.getAvgWork());
-            assertEquals(0, tr.getAvgBreak());
-            assertTrue(tr.getLog().isEmpty());
+            TimerLog tl = reader.read();
+            assertEquals(0, tl.getTotalWork());
+            assertEquals(0, tl.getTotalBreak());
+            assertEquals(0, tl.getAvgWork());
+            assertEquals(0, tl.getAvgBreak());
+            assertTrue(tl.getLog().isEmpty());
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
@@ -44,12 +44,12 @@ class JsonReaderTest extends JsonTest {
     void testReaderGeneralWorkRoom() {
         JsonReader reader = new JsonReader("./data/testReaderGeneralTimerLog.json");
         try {
-            TimerLog tr = reader.read();
-            assertEquals(130, tr.getTotalWork());
-            assertEquals(80, tr.getTotalBreak());
-            assertEquals(65.00, tr.getAvgWork());
-            assertEquals(40.00, tr.getAvgBreak());
-            List<Timer> timers = tr.getLog();
+            TimerLog tl = reader.read();
+            assertEquals(130, tl.getTotalWork());
+            assertEquals(80, tl.getTotalBreak());
+            assertEquals(65.00, tl.getAvgWork());
+            assertEquals(40.00, tl.getAvgBreak());
+            List<Timer> timers = tl.getLog();
             assertEquals(2, timers.size());
             checkTimer(60,20,true,timers.get(0));
             checkTimer(70,60,true,timers.get(1));
