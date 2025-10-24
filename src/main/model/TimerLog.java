@@ -11,7 +11,7 @@ import java.util.ArrayList;
  * It also supports saving its full 
  * state as a JSON object for data persistence.
  */
-public class TimerLog implements Writable{
+public class TimerLog implements Writable {
     ArrayList<Timer> log;
     private double avgWork;
     private long totalWork;

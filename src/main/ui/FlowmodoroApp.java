@@ -24,7 +24,7 @@ public class FlowmodoroApp {
     private JsonReader jsonReader;
 
     // EFFECTS: runs the flowmodoro application
-    public FlowmodoroApp() throws FileNotFoundException  {
+    public FlowmodoroApp() throws FileNotFoundException {
         init();
         runApp();
     }
@@ -43,12 +43,9 @@ public class FlowmodoroApp {
 
             if (command.equals("q")) {
                 keepGoing = false;
-                System.out.println("\nWould you like to save your timers to file?");
-                
+                System.out.println("Would you like to save your timers to file?\nPress y for yes\nPress n for no");
                 String selection = ""; // force entry into loop
                 while (!(selection.equals("y") || selection.equals("n"))) {
-                    System.out.println("Press \"y\" for yes");
-                    System.out.println("Press \"n\" for no");
                     selection = input.next();
                     selection = selection.toLowerCase();
                 }
@@ -60,7 +57,6 @@ public class FlowmodoroApp {
                 processCommand(command);
             }
         }
-
         System.out.println("\nGoodbye!");
     }
 

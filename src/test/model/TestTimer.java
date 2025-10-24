@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 public class TestTimer {
     private Timer testTimer;
-    
+
     @BeforeEach
     void runBefore() {
         testTimer = new Timer();
@@ -18,12 +18,12 @@ public class TestTimer {
     @Test
     void constructorTest() {
         assertFalse(testTimer.getCompleted());
-        assertEquals(0,testTimer.getWorkLength());
-        assertEquals(0,testTimer.getBreakLength());
+        assertEquals(0, testTimer.getWorkLength());
+        assertEquals(0, testTimer.getBreakLength());
     }
 
     @Test
-    void startWorkTest() { //nothing to test here since we will just log the current time
+    void startWorkTest() { // nothing to test here since we will just log the current time
 
     }
 
@@ -32,8 +32,8 @@ public class TestTimer {
         testTimer.startWork();
         Thread.sleep(1000);
         testTimer.stopWork();
-        assertEquals(1,testTimer.getWorkLength());
-        assertEquals(testTimer.getWorkLength()/3,testTimer.getBreakLength());
+        assertEquals(1, testTimer.getWorkLength());
+        assertEquals(testTimer.getWorkLength() / 3, testTimer.getBreakLength());
     }
 
     @Test
@@ -43,8 +43,8 @@ public class TestTimer {
         testTimer.stopWork();
         Thread.sleep(1000);
         testTimer.stopBreak();
-        assertEquals(3,testTimer.getWorkLength());
-        assertEquals(testTimer.getWorkLength()/3,testTimer.getBreakLength());
+        assertEquals(3, testTimer.getWorkLength());
+        assertEquals(testTimer.getWorkLength() / 3, testTimer.getBreakLength());
         assertTrue(testTimer.getCompleted());
     }
 
