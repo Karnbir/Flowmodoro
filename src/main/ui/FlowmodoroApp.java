@@ -43,6 +43,19 @@ public class FlowmodoroApp {
 
             if (command.equals("q")) {
                 keepGoing = false;
+                System.out.println("\nWould you like to save your timers to file?");
+                
+                String selection = ""; // force entry into loop
+                while (!(selection.equals("y") || selection.equals("n"))) {
+                    System.out.println("Press \"y\" for yes");
+                    System.out.println("Press \"n\" for no");
+                    selection = input.next();
+                    selection = selection.toLowerCase();
+                }
+
+                if (selection.equals("y")) {
+                    exportTimerLog();
+                }
             } else {
                 processCommand(command);
             }
@@ -70,9 +83,6 @@ public class FlowmodoroApp {
             case "l":
                 loadTimerLog();
                 break;
-            case "e":
-                exportTimerLog();
-                break;
             default:
                 System.out.println("Selection not valid...");
         }
@@ -96,7 +106,6 @@ public class FlowmodoroApp {
         System.out.println("\tr -> Remove a Timer from History");
         System.out.println("\tt -> View Statistics");
         System.out.println("\tl -> Load Timers");
-        System.out.println("\te -> Export Timers");
         System.out.println("\tq -> Quit");
     }
 
@@ -247,6 +256,7 @@ public class FlowmodoroApp {
     // EFFECTS: saves the log to file
     private void exportTimerLog() {
         try {
+            log.calculateStats();
             jsonWriter.open();
             jsonWriter.write(log);
             jsonWriter.close();
