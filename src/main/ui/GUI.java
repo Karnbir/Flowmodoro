@@ -7,10 +7,14 @@ import persistence.JsonWriter;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
+import java.awt.Image;
+import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Scanner;
 
+import javax.swing.AbstractButton;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -33,6 +37,8 @@ public class GUI {
     private JPanel buttonPanel;
     private JButton startButton;
     private JButton viewButton;
+    private javax.swing.Timer swingTimer;
+    private long startTime;
 
 
     // EFFECTS: runs the flowmodoro application
@@ -44,53 +50,40 @@ public class GUI {
     // MODIFIES: this
     // EFFECTS: processes user input
     private void runApp() {
-        JFrame frame = new JFrame("Flowmodoro App");
+        frame = new JFrame("Flowmodoro App");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(300, 200);
 
         //make elements
-        JLabel timerLabel = new JLabel("0:00",SwingConstants.CENTER);
+        timerLabel = new JLabel("0:00",SwingConstants.CENTER);
         timerLabel.setFont(new Font("console",Font.BOLD,40));
-        JButton startButton = new JButton("Start");
-        JButton viewButton = new JButton ("View History");
-
+        startButton = new JButton("Start");
+        viewButton = new JButton ("View History");
+        
         frame.setLayout(new BorderLayout());
 
-        JPanel buttonPanel = new JPanel();
+        // === Add logo at the top ===
+        ImageIcon logoIcon = new ImageIcon("./data/flow.png");
+        Image scaled = logoIcon.getImage().getScaledInstance(200, -1, java.awt.Image.SCALE_SMOOTH);
+        logoIcon = new ImageIcon(scaled);
+        JLabel logoLabel = new JLabel(logoIcon, SwingConstants.CENTER);
+        
+
+        
+
+        buttonPanel = new JPanel();
         buttonPanel.add(startButton);
         buttonPanel.add(viewButton);
-
+        
+        frame.add(logoLabel, BorderLayout.NORTH);
         frame.add(timerLabel, BorderLayout.CENTER);
         frame.add(buttonPanel, BorderLayout.SOUTH);
 
         startButton.addActionListener(e -> startWorkTimer());
         viewButton.addActionListener(e-> viewTimerHistory());
 
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-    }
-
-    // MODIFIES: this
-    // EFFECTS: processes user command
-    private void processCommand(String command) {
-        switch (command) {
-            case "s":
-                startWorkTimer();
-                break;
-            case "v":
-                viewTimerHistory();
-                break;
-            case "r":
-                removeTimerFromHistory();
-                break;
-            case "t":
-                viewStatistics();
-                break;
-            case "l":
-                loadTimerLog();
-                break;
-            default:
-                System.out.println("Selection not valid...");
-        }
     }
 
     // MODIFIES: this
@@ -102,36 +95,27 @@ public class GUI {
         jsonReader = new JsonReader(JSON_STORE);
     }
 
-    // EFFECTS: displays menu of options to user
-    private void displayMenu() {
-        System.out.println("\nSelect from:");
-        System.out.println("\ts -> Start Work Timer");
-        System.out.println("\tv -> View Timer History");
-        System.out.println("\tr -> Remove a Timer from History");
-        System.out.println("\tt -> View Statistics");
-        System.out.println("\tl -> Load Timers");
-        System.out.println("\tq -> Quit");
-    }
-
     // MODIFIES: this
     // EFFECTS: starts the workTimer and lets user stop the timer or discard it and
     // exit to main menu
     private void startWorkTimer() {
         timer.startWork();
+        removeAllActionListeners(startButton);
+
+        startTime = System.currentTimeMillis();
+        startButton.setText("Stop Timer");
+        
+        startButton.addActionListener(e -> stopWorkTimer());
         System.out.println("\tTimer has been started");
 
-        String selection = ""; // force entry into loop
+        // Create a Swing Timer that ticks every 1 second
+        swingTimer = new javax.swing.Timer(1000, e -> {
+            long elapsed = (System.currentTimeMillis() - startTime) / 1000;
+            timerLabel.setText(timer.convert(elapsed));
+        });
 
-        while (!(selection.equals("s") || selection.equals("m"))) {
-            System.out.println("Press \"s\" to stop work timer (starts rest automatically)");
-            System.out.println("Press \"m\" for main menu");
-            selection = input.next();
-            selection = selection.toLowerCase();
-        }
-
-        if (selection.equals("s")) {
-            stopWorkTimer();
-        }
+        swingTimer.start();
+        System.out.println("Timer has been started");
     }
 
     // REQUIRES: timer.startWork() must have been called
@@ -141,33 +125,24 @@ public class GUI {
     // to
     // the main menu
     private void stopWorkTimer() {
-        String time = timer.stopWork();
-        System.out.println("\tTimer has been stopped");
-        System.out.println("\tYou have worked for " + time);
-
-        System.out.println("\tYour calculated break time is " + timer.convert(timer.getBreakLength())
-                + ", I'll notify you when its time to get back to work. Enjoy your break :)");
-
-        try {
-            Thread.sleep(timer.getBreakLength() * 1000);
-            System.out.println("=== BREAK TIME OVER ===");
-        } catch (Exception e) {
-            System.out.println("Something went wrong with the break time, sorry I couldn't notify you :()");
+        timer.stopWork();
+        removeAllActionListeners(startButton);
+        if (swingTimer != null) {
+            swingTimer.stop();
         }
 
-        System.out.println("\t Please choose an option:");
-        String selection = ""; // force entry into loop
+        startTime = System.currentTimeMillis();
 
-        while (!(selection.equals("s") || selection.equals("m"))) {
-            System.out.println("Press \"s\" to stop Break Timer");
-            System.out.println("Press \"m\" for main menu");
-            selection = input.next();
-            selection = selection.toLowerCase();
-        }
+        long breakTime = timer.getBreakLength();
 
-        if (selection.equals("s")) {
-            stopBreakTimer();
-        }
+        // Create a Swing Timer that ticks every 1 second
+        swingTimer = new javax.swing.Timer(1000, e -> {
+            timerLabel.setText(timer.convert(breakTime - ((System.currentTimeMillis() - startTime) / 1000)));
+        });
+        swingTimer.start();
+
+        startButton.setText("End Break");
+        startButton.addActionListener(e -> stopBreakTimer());
     }
 
     // REQUIRES: timer.stopWork() must have been called
@@ -175,23 +150,17 @@ public class GUI {
     // EFFECTS: stops the break Timer and lets user add it to a history log of
     // timers if they wish or exit to main menu
     private void stopBreakTimer() {
+        if (swingTimer != null) {
+            swingTimer.stop();
+        }
         String time = timer.stopBreak();
+        removeAllActionListeners(startButton);
+
+        startButton.setText("Save Timer");
+        startButton.addActionListener(e -> log.add(timer));
         System.out.println("\tCongratuations you have completed a Flowmodoro Cycle");
         System.out.println("\tYou were on break for " + time);
         System.out.println("\tWould you like to add this timer to the history log?");
-
-        String selection = ""; // force entry into loop
-
-        while (!(selection.equals("y") || selection.equals("n"))) {
-            System.out.println("Press \"y\" for yes");
-            System.out.println("Press \"n\" for no");
-            selection = input.next();
-            selection = selection.toLowerCase();
-        }
-
-        if (selection.equals("y")) {
-            log.add(timer);
-        }
     }
 
     // MODIFIES: this
@@ -280,4 +249,11 @@ public class GUI {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
+
+    public static void removeAllActionListeners(AbstractButton button) {
+        for (ActionListener al : button.getActionListeners()) {
+            button.removeActionListener(al);
+        }
+    }
+
 }

@@ -64,27 +64,17 @@ public class Timer implements Writable {
     //Modifies: this
     //Effects: converts seconds to a hours,minutes and seconds string:
     public String convert(long timeInSeconds) {
-        if (timeInSeconds < 0) {
-            return "Error: Invalid time";
-        }
-        String time = "";
-
         long hours = timeInSeconds / 3600;
         long minutes = (timeInSeconds % 3600) / 60;
         long seconds = timeInSeconds % 60;
 
-
         if (hours > 0) {
-            time += (hours + " hour" + (hours > 1 ? "s " : " "));
+            // Show H:MM:SS
+            return String.format("%d:%02d:%02d", hours, minutes, seconds);
+        } else {
+            // Show MM:SS
+            return String.format("%02d:%02d", minutes, seconds);
         }
-        if (minutes > 0) {
-            time += (minutes + " minute" + (minutes > 1 ? "s " : " "));
-        }
-        if (seconds > 0 || (hours == 0 && minutes == 0)) {
-            time += (seconds + " second" + (seconds > 1 ? "s " : " "));
-        }
-        
-        return time;
     }
 
     //Effects: saves full state of timer as JSON object
