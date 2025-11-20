@@ -8,6 +8,7 @@ import persistence.JsonWriter;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -25,7 +26,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 // Flowmodoro application with GUI
 @ExcludeFromJacocoGeneratedReport
-public class GUI {
+public class GUI implements ActionListener {
     private static final String JSON_STORE = "./data/timerlog.json";
     private Timer timer;
     private TimerLog log;
@@ -44,7 +45,45 @@ public class GUI {
     // EFFECTS: runs the flowmodoro application
     public GUI() throws FileNotFoundException {
         init();
+        loadScreen();
         runApp();
+        //saveScreen();
+    }
+
+        // MODIFIES: this
+    // EFFECTS: processes user input
+    private void loadScreen() {
+        frame = new JFrame("Flowmodoro App");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(300, 200);
+
+        //make elements
+        JLabel mainLabel = new JLabel("Load Saved Date?",SwingConstants.CENTER);
+        mainLabel.setFont(new Font("console",Font.BOLD,40));
+        JButton yesButton = new JButton("Yes");
+        JButton noButton = new JButton ("No");
+        
+        frame.setLayout(new BorderLayout());
+
+        // === Add logo at the top ===
+        ImageIcon logoIcon = new ImageIcon("./data/flow.png");
+        Image scaled = logoIcon.getImage().getScaledInstance(200, -1, java.awt.Image.SCALE_SMOOTH);
+        logoIcon = new ImageIcon(scaled);
+        JLabel logoLabel = new JLabel(logoIcon, SwingConstants.CENTER);
+
+        buttonPanel = new JPanel();
+        buttonPanel.add(yesButton);
+        buttonPanel.add(noButton);
+        
+        frame.add(logoLabel, BorderLayout.NORTH);
+        frame.add(mainLabel, BorderLayout.CENTER);
+        frame.add(buttonPanel, BorderLayout.SOUTH);
+
+        yesButton.addActionListener(e -> startWorkTimer());
+        noButton.addActionListener(e-> viewTimerHistory());
+
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
     }
 
     // MODIFIES: this
@@ -156,8 +195,15 @@ public class GUI {
         String time = timer.stopBreak();
         removeAllActionListeners(startButton);
 
+        
         startButton.setText("Save Timer");
-        startButton.addActionListener(e -> log.add(timer));
+        startButton.addActionListener(e -> {
+            log.add(timer);
+            startButton.setText("Saved");
+            frame.dispose();
+            runApp();
+        });
+
         System.out.println("\tCongratuations you have completed a Flowmodoro Cycle");
         System.out.println("\tYou were on break for " + time);
         System.out.println("\tWould you like to add this timer to the history log?");
@@ -254,6 +300,12 @@ public class GUI {
         for (ActionListener al : button.getActionListeners()) {
             button.removeActionListener(al);
         }
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
     }
 
 }
