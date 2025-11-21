@@ -45,8 +45,13 @@ public class TimerLog implements Writable {
     // Effects: calculates statistics based off the timer log and saves them as fields
     public void calculateStats() {
         if (log.isEmpty()) {
+            avgBreak = 0;
+            avgWork = 0;
+            totalWork = 0;
+            totalBreak = 0;
             return;
         }
+        
         totalWork = 0;
         totalBreak = 0;
         for (Timer t : log) {

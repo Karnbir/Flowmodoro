@@ -12,14 +12,19 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.AbstractButton;
+import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
@@ -30,11 +35,11 @@ public class GUI implements ActionListener {
     private static final String JSON_STORE = "./data/timerlog.json";
     private Timer timer;
     private TimerLog log;
-    private Scanner input;
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
     private JFrame frame;
     private JLabel timerLabel;
+    private JLabel logoLabel;
     private JPanel buttonPanel;
     private JButton startButton;
     private JButton viewButton;
@@ -46,20 +51,18 @@ public class GUI implements ActionListener {
     public GUI() throws FileNotFoundException {
         init();
         loadScreen();
-        runApp();
-        //saveScreen();
     }
 
-        // MODIFIES: this
+    // MODIFIES: this
     // EFFECTS: processes user input
-    private void loadScreen() {
+    private void saveApp() {
         frame = new JFrame("Flowmodoro App");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(300, 200);
 
         //make elements
-        JLabel mainLabel = new JLabel("Load Saved Date?",SwingConstants.CENTER);
-        mainLabel.setFont(new Font("console",Font.BOLD,40));
+        JLabel mainLabel = new JLabel("Save Timers to File?",SwingConstants.CENTER);
+        //mainLabel.setFont(new Font("console",Font.BOLD,40));
         JButton yesButton = new JButton("Yes");
         JButton noButton = new JButton ("No");
         
@@ -79,8 +82,58 @@ public class GUI implements ActionListener {
         frame.add(mainLabel, BorderLayout.CENTER);
         frame.add(buttonPanel, BorderLayout.SOUTH);
 
-        yesButton.addActionListener(e -> startWorkTimer());
-        noButton.addActionListener(e-> viewTimerHistory());
+        yesButton.addActionListener(e -> {
+            exportTimerLog();
+            frame.dispose();
+        });
+
+        noButton.addActionListener(e -> {
+            frame.dispose();
+        });
+
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: processes user input
+    private void loadScreen() {
+        frame = new JFrame("Flowmodoro App");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(300, 200);
+
+        //make elements
+        JLabel mainLabel = new JLabel("Load Saved Date?",SwingConstants.CENTER);
+        //mainLabel.setFont(new Font("console",Font.BOLD,40));
+        JButton yesButton = new JButton("Yes");
+        JButton noButton = new JButton ("No");
+        
+        frame.setLayout(new BorderLayout());
+
+        // === Add logo at the top ===
+        ImageIcon logoIcon = new ImageIcon("./data/flow.png");
+        Image scaled = logoIcon.getImage().getScaledInstance(200, -1, java.awt.Image.SCALE_SMOOTH);
+        logoIcon = new ImageIcon(scaled);
+        JLabel logoLabel = new JLabel(logoIcon, SwingConstants.CENTER);
+
+        buttonPanel = new JPanel();
+        buttonPanel.add(yesButton);
+        buttonPanel.add(noButton);
+        
+        frame.add(logoLabel, BorderLayout.NORTH);
+        frame.add(mainLabel, BorderLayout.CENTER);
+        frame.add(buttonPanel, BorderLayout.SOUTH);
+
+        yesButton.addActionListener(e -> {
+            loadTimerLog();
+            frame.dispose();
+            runApp();
+        });
+
+        noButton.addActionListener(e -> {
+            frame.dispose();
+            runApp();
+        });
 
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
@@ -90,14 +143,20 @@ public class GUI implements ActionListener {
     // EFFECTS: processes user input
     private void runApp() {
         frame = new JFrame("Flowmodoro App");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        frame.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                saveApp();
+            }
+        });
         frame.setSize(300, 200);
 
         //make elements
         timerLabel = new JLabel("0:00",SwingConstants.CENTER);
         timerLabel.setFont(new Font("console",Font.BOLD,40));
         startButton = new JButton("Start");
-        viewButton = new JButton ("View History");
+        viewButton = new JButton("View History");
         
         frame.setLayout(new BorderLayout());
 
@@ -105,10 +164,8 @@ public class GUI implements ActionListener {
         ImageIcon logoIcon = new ImageIcon("./data/flow.png");
         Image scaled = logoIcon.getImage().getScaledInstance(200, -1, java.awt.Image.SCALE_SMOOTH);
         logoIcon = new ImageIcon(scaled);
-        JLabel logoLabel = new JLabel(logoIcon, SwingConstants.CENTER);
-        
+        logoLabel = new JLabel(logoIcon, SwingConstants.CENTER);
 
-        
 
         buttonPanel = new JPanel();
         buttonPanel.add(startButton);
@@ -119,11 +176,12 @@ public class GUI implements ActionListener {
         frame.add(buttonPanel, BorderLayout.SOUTH);
 
         startButton.addActionListener(e -> startWorkTimer());
-        viewButton.addActionListener(e-> viewTimerHistory());
+        viewButton.addActionListener(e -> showHistoryScreen());
 
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
+
 
     // MODIFIES: this
     // EFFECTS: initializes timerlog and scanner
@@ -140,6 +198,12 @@ public class GUI implements ActionListener {
     private void startWorkTimer() {
         timer.startWork();
         removeAllActionListeners(startButton);
+
+        ImageIcon logoIcon = new ImageIcon("./data/work.png");
+        Image scaled = logoIcon.getImage().getScaledInstance(200, -1, java.awt.Image.SCALE_SMOOTH);
+        logoIcon = new ImageIcon(scaled);
+        logoLabel.setIcon(logoIcon);
+        frame.repaint();
 
         startTime = System.currentTimeMillis();
         startButton.setText("Stop Timer");
@@ -170,6 +234,12 @@ public class GUI implements ActionListener {
             swingTimer.stop();
         }
 
+        ImageIcon logoIcon = new ImageIcon("./data/break.png");
+        Image scaled = logoIcon.getImage().getScaledInstance(200, -1, java.awt.Image.SCALE_SMOOTH);
+        logoIcon = new ImageIcon(scaled);
+        logoLabel.setIcon(logoIcon);
+        frame.repaint();
+
         startTime = System.currentTimeMillis();
 
         long breakTime = timer.getBreakLength();
@@ -195,6 +265,12 @@ public class GUI implements ActionListener {
         String time = timer.stopBreak();
         removeAllActionListeners(startButton);
 
+        ImageIcon logoIcon = new ImageIcon("./data/flow.png");
+        Image scaled = logoIcon.getImage().getScaledInstance(200, -1, java.awt.Image.SCALE_SMOOTH);
+        logoIcon = new ImageIcon(scaled);
+        logoLabel.setIcon(logoIcon);
+        frame.repaint();
+
         
         startButton.setText("Save Timer");
         startButton.addActionListener(e -> {
@@ -207,69 +283,6 @@ public class GUI implements ActionListener {
         System.out.println("\tCongratuations you have completed a Flowmodoro Cycle");
         System.out.println("\tYou were on break for " + time);
         System.out.println("\tWould you like to add this timer to the history log?");
-    }
-
-    // MODIFIES: this
-    // EFFECTS: displays a list of all the timers
-    private void viewTimerHistory() {
-
-        if (log.getLog().isEmpty()) {
-            System.out.println("\nNo timers in history.");
-        } else {
-            System.out.println("\n=== TIMER HISTORY ===");
-            int index = 1;
-            for (Timer t : log.getLog()) {
-                System.out.println(index++ + ". Work: " + t.convert(t.getWorkLength()) + " | Break: "
-                        + t.convert(t.getBreakLength()));
-            }
-        }
-    }
-
-    // MODIFIES: this
-    // EFFECTS: prints a list of timers and lets user delete one
-    private void removeTimerFromHistory() {
-
-        viewTimerHistory();
-
-        if (log.getLog().isEmpty()) {
-            return;
-        }
-
-        System.out.println("\tEnter the number of the timer you would like to remove");
-
-        int selection = 0;
-        try {
-            selection = input.nextInt();
-        } catch (Exception e) {
-            System.out.println("Please only enter a number");
-            return;
-        }
-
-        try {
-            log.remove(log.getLog().remove(selection - 1));
-        } catch (Exception e) {
-            System.out.println("Invalid input");
-            return;
-        }
-
-        System.out.println("\tRemoved timer");
-    }
-
-    // MODIFIES: this
-    // EFFECTS: Returns useful stats from the TimerLog class
-    private void viewStatistics() {
-        if (log.getLog().isEmpty()) {
-            System.out.println("No timers in history to calculate statistics.");
-            return;
-        }
-
-        log.calculateStats();
-        System.out.println("\n=== STATISTICS ===");
-        System.out.println("Total completed sessions: " + log.getLog().size());
-        System.out.println("Total work time: " + log.getTotalWork() + " seconds");
-        System.out.println("Total break time: " + log.getTotalBreak() + " seconds");
-        System.out.printf("Average work time: %.2f seconds%n", log.getAvgWork());
-        System.out.printf("Average break time: %.2f seconds%n", log.getAvgBreak());
     }
 
     // EFFECTS: saves the log to file
@@ -307,5 +320,94 @@ public class GUI implements ActionListener {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
     }
+
+private void showHistoryScreen() {
+    frame.dispose();  // close current window
+
+    frame = new JFrame("Timer History");
+    frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+    frame.addWindowListener(new java.awt.event.WindowAdapter() {
+        @Override
+        public void windowClosing(java.awt.event.WindowEvent e) {
+            runApp();
+        }
+    });
+    frame.setSize(400, 500);
+    frame.setLayout(new BorderLayout());
+
+    // ========== MAIN LIST PANEL (scrollable) ==========
+    JPanel listPanel = new JPanel();
+    listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
+
+    // We keep checkboxes to track selected timers
+    List<JCheckBox> checkBoxes = new ArrayList<>();
+
+    for (Timer t : log.getLog()) {
+
+        String text = "Work: " + t.convert(t.getWorkLength()) + "   Break: " + t.convert(t.getBreakLength());
+
+        JCheckBox cb = new JCheckBox(text);
+        checkBoxes.add(cb);
+
+        JPanel row = new JPanel(new BorderLayout());
+        row.add(cb, BorderLayout.WEST);
+
+        listPanel.add(row);
+    }
+
+    JScrollPane scrollPane = new JScrollPane(listPanel);
+
+    // ========== REMOVE BUTTON ==========
+    JButton removeButton = new JButton("Remove");
+    removeButton.addActionListener(e -> {
+        // remove selected timers from log
+        ArrayList<Integer> toRemove = new ArrayList<>();
+
+        for (int i = 0; i < checkBoxes.size(); i++) {
+            if (checkBoxes.get(i).isSelected()) {
+                toRemove.add(i);
+            }
+        }
+
+        for (int i : toRemove) {
+            log.remove(log.getLog().remove(i));
+        }
+        
+        frame.dispose();
+        showHistoryScreen();   // refresh the screen
+    });
+
+
+
+    // ========== STATS BUTTON ==========
+    JTextArea statsArea = new JTextArea(6, 20);
+    statsArea.setEditable(false);
+    statsArea.setOpaque(false);
+
+    JButton statsButton = new JButton("Calc Stats");
+    statsButton.addActionListener(e -> {
+        log.calculateStats();
+        Timer tmp = new Timer();
+        statsArea.setText(
+            "Total Work Time: " + tmp.convert(log.getTotalWork()) + "\n" +
+            "Total Break Time: " + tmp.convert(log.getTotalBreak()) + "\n" +
+            "Avg Work: " + log.getAvgWork() + "\n" +
+            "Avg Break: " + log.getAvgBreak()
+        );
+    });
+
+    // bottom panel
+    JPanel bottomPanel = new JPanel();
+    bottomPanel.add(removeButton);
+    bottomPanel.add(statsButton);
+    bottomPanel.add(statsArea);
+
+    // Add to frame
+    frame.add(scrollPane, BorderLayout.CENTER);
+    frame.add(bottomPanel, BorderLayout.SOUTH);
+
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
+}
 
 }
