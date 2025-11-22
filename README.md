@@ -17,3 +17,11 @@ There are many pomodoro based productivity timers out there but nothing exists t
 - As a user, I want to be able to see statistics about my work and rest times based off the history log
 - As a user, when I select the quit option from the application menu, I want to be reminded to save my timer history log to file and have the option to do so or not.
 - As a user, when I start the application, I want to be given the option to load my timer history log from file.
+
+# Instructions for End User
+- You can view the panel that displays the Xs that have already been added to the Y by pressing the View History Button on the Timer Screen
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by pressing Save Timer to add the "X" to the "Y" or Remove Button to remove an "X" from the "Y"
+- You can generate the second required action related to the user story "adding multiple Xs to a Y" by pressing Calc Stats button on the View History Window 
+- You can locate my visual component by looking at the graphic presented to at the top of the window (Says "Flowmodoro" and cycles between "Worktime" and "Breaktime")
+- You can save the state of my application by closing the main timer window a popup will appear asking you if you want to save the timers to file with options yes and no
+- You can reload the state of my application by opening up the application you are presented with an option to load the timers or no (by pressing yes and no) before proceeding to the main application window.
