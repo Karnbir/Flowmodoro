@@ -331,7 +331,8 @@ public class GUI {
     }
 
     //MODIFIES: this
-    //EFFECTS: Helper method for showing list of timers, goes through all timers in timerlog and presents them as checkboxes for removal
+    //EFFECTS: Helper method for showing list of timers, goes through all timers in timerlog
+    // and presents them as checkboxes for removal
     private JPanel makeTimerLogPanel() {
         JPanel listPanel = new JPanel();
         listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
@@ -356,7 +357,8 @@ public class GUI {
     }
 
     //MODIFIES: this
-    //EFFECTS: helper for showing list of Timers. Handles the logic for the two user stories related to modifying the Xs added to the Y
+    //EFFECTS: helper for showing list of Timers. 
+    //Handles the logic for the two user stories related to modifying the Xs added to the Y
     private JPanel makeStatsButton() {
         JTextArea statsArea = new JTextArea(6, 20);
         statsArea.setEditable(false);
