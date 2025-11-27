@@ -33,6 +33,7 @@ public class TimerLog implements Writable {
     //Effects: adds timer to the list of timers
     public void add(Timer t) {
         log.add(t);
+        EventLog.getInstance().logEvent(new Event("Timer added to log"));
     }
 
     //Modifies: this
@@ -62,6 +63,7 @@ public class TimerLog implements Writable {
         int count = log.size();
         avgWork = totalWork / (double) count;
         avgBreak = totalBreak / (double) count;
+        EventLog.getInstance().logEvent(new Event("Statistics were calculated"));
     }
 
     public long getTotalWork() {
@@ -79,6 +81,7 @@ public class TimerLog implements Writable {
     public double getAvgBreak() {
         return avgBreak;
     }
+
 
     public ArrayList<Timer> getLog() {
         return log;

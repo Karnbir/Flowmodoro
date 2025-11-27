@@ -1,11 +1,23 @@
 {
-    "totalBreak": 6,
-    "avgBreak": 6,
-    "totalWork": 7,
-    "avgWork": 7,
-    "Timers": [{
-        "workLength": 7,
-        "breakLength": 6,
-        "completed": true
-    }]
+    "totalBreak": 7,
+    "avgBreak": 2.3333333333333335,
+    "totalWork": 14,
+    "avgWork": 4.666666666666667,
+    "Timers": [
+        {
+            "workLength": 7,
+            "breakLength": 6,
+            "completed": true
+        },
+        {
+            "workLength": 3,
+            "breakLength": 1,
+            "completed": true
+        },
+        {
+            "workLength": 4,
+            "breakLength": 0,
+            "completed": true
+        }
+    ]
 }

@@ -25,3 +25,9 @@ There are many pomodoro based productivity timers out there but nothing exists t
 - You can locate my visual component by looking at the graphic presented to at the top of the window (Says "Flowmodoro" and cycles between "Worktime" and "Breaktime")
 - You can save the state of my application by closing the main timer window a popup will appear asking you if you want to save the timers to file with options yes and no
 - You can reload the state of my application by opening up the application you are presented with an option to load the timers or no (by pressing yes and no) before proceeding to the main application window.
+
+# Phase 4: Task 2
+- Thu Nov 27 14:14:07 PST 2025
+- Timer added to log
+- Thu Nov 27 14:14:10 PST 2025
+- Statistics were calculated
