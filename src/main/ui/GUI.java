@@ -219,7 +219,7 @@ public class GUI {
         startButton.setText("Stop Timer");
 
         startButton.addActionListener(e -> stopWorkTimer());
-        System.out.println("\tTimer has been started");
+        //System.out.println("\tTimer has been started");
 
         // Create a Swing Timer that ticks every 1 second
         swingTimer = new javax.swing.Timer(1000, e -> {
@@ -228,7 +228,7 @@ public class GUI {
         });
 
         swingTimer.start();
-        System.out.println("Timer has been started");
+        //System.out.println("Timer has been started");
     }
 
     // REQUIRES: timer.startWork() must have been called
@@ -280,9 +280,9 @@ public class GUI {
             runApp();
         });
 
-        System.out.println("\tCongratuations you have completed a Flowmodoro Cycle");
-        System.out.println("\tYou were on break for " + time);
-        System.out.println("\tWould you like to add this timer to the history log?");
+        //System.out.println("\tCongratuations you have completed a Flowmodoro Cycle");
+        //System.out.println("\tYou were on break for " + time);
+        //System.out.println("\tWould you like to add this timer to the history log?");
     }
 
     // EFFECTS: saves the log to file
