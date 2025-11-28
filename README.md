@@ -31,3 +31,8 @@ There are many pomodoro based productivity timers out there but nothing exists t
 - Timer added to log
 - Thu Nov 27 14:14:10 PST 2025
 - Statistics were calculated
+
+# Phase 4: Task 3
+* If I had more time to work on this project, I would refactor the UI packages to reduce coupling. This could be done by splitting the UI interface into multiple classes and ensuring that `Timer` is accessed only through `TimerLog`. While refactoring to satisfy the 25-line method limit in checkstyle, I found myself breaking methods apart in ways that introduced many additional fields. This made the class harder to read and maintain. Following the example of `AlarmSystem`, which divides the UI into multiple subcomponents, a more modular structure would have improved cohesion and decreased coupling.
+
+* I would also convert `TimerLog` into a singleton, since the application only ever needs one instance during its lifetime. Implementing the singleton pattern would help enforce this constraint and reduce the risk of bugs caused by unintended multiple instances.
