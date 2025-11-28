@@ -267,7 +267,7 @@ public class GUI {
         if (swingTimer != null) {
             swingTimer.stop();
         }
-        String time = timer.stopBreak();
+        // String time = timer.stopBreak();
         removeAllActionListeners(startButton);
 
         changeLogo("flow");
